@@ -1,0 +1,34 @@
+version: "3"
+services:
+  web:
+    build: .
+    ports:
+      - "8000:8080"
+    depends_on:
+      - db
+    networks:
+      - mynet
+    environment:
+      DB_HOST: db
+      DB_NAME: mydb
+      DB_USER: myuser
+      DB_PASSWORD: mypassword
+  db:
+    image: postgres:15
+    networks:
+      - mynet
+    environment:
+      POSTGRES_DB: mydb
+      POSTGRES_USER: myuser
+      POSTGRES_PASSWORD: mypassword
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+volumes:
+  pgdata:
+networks:
+  mynet:
+     driver: bridge
+     ipam:
+       config:
+         - subnet: "190.70.0.0/16"
+
